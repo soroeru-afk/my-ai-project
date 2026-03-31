@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* 動的な背景エフェクト */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: move 10s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: #00f2fe;
+    top: -50px;
+    left: -50px;
+}
+
+body::after {
+    background: #4facfe;
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes move {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(100px, 100px);
+    }
+}
+
+.container {
+    perspective: 1000px;
+}
+
+/* グラスモーフィズム（すりガラス）効果 */
+.clock-glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px 70px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.clock-glass:hover {
+    transform: translateZ(20px) rotateX(5deg) rotateY(-5deg);
+}
+
+.time {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5.5rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+}
+
+.date {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+}
+
+.day {
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #4facfe;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    .time {
+        font-size: 3.5rem;
+    }
+
+    .clock-glass {
+        padding: 40px 30px;
+    }
+}
