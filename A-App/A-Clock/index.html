@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome Theme Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="theme-cyberpunk">
+    <div class="scanlines"></div>
+    <canvas id="weatherCanvas"></canvas>
+    
+    <div class="weather-info">
+        <span class="location">SHIBUKAWA, GUNMA</span>
+        <span class="status" id="weather-status">SCANNING...</span>
+    </div>
+    
+    <div class="container">
+        <div class="clock-core">
+            <div class="second-ring" id="second-ring"></div>
+            <div class="clock-glass">
+                <div class="date" id="date">--/--/----</div>
+                <div class="time" id="time">00:00:00</div>
+                <div class="day" id="day">SYSTEM BOOT...</div>
+                <div class="ms-display" id="ms">.000</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- テーマ切り替えUI群（右下） -->
+    <div class="theme-switcher">
+        <button class="theme-btn" data-theme="theme-cyberpunk" aria-label="Cyberpunk Theme" style="background:#0ff; box-shadow: 0 0 10px #0ff;"></button>
+        <button class="theme-btn" data-theme="theme-monochrome" aria-label="Monochrome Theme" style="background:#fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); border: 1px solid #000;"></button>
+        <button class="theme-btn" data-theme="theme-pastel" aria-label="Pastel Theme" style="background:#ffb7b2; box-shadow: 0 0 10px #ffb7b2;"></button>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Theme: Cyberpunk (Default/Fallback) */
+:root, body.theme-cyberpunk {
+    --bg-color: #050505;
+    --bg-grid-color: rgba(0, 255, 255, 0.05);
+    --font-primary: 'Orbitron', sans-serif;
+    --font-secondary: 'Share Tech Mono', monospace;
+    --text-color: #fff;
+    --time-glow: 0 0 5px #fff, 0 0 20px #f0f, 0 0 40px #0ff, 0 0 80px #0ff;
+    --date-color: #0ff;
+    --day-color: #ffea00;
+    --ms-glow: 0 0 10px #f0f;
+    --ring-color: #0ff;
+    --ring-glow: 0 0 15px rgba(0, 255, 255, 0.2);
+    --glass-bg: rgba(10, 10, 10, 0.6);
+    --glass-border: rgba(0, 255, 255, 0.3);
+    --glass-shadow: inset 0 0 30px rgba(0, 255, 255, 0.1), 0 0 50px rgba(0, 0, 0, 0.8);
+    --glass-inner-border: rgba(255, 0, 255, 0.4);
+    --scanline-opacity: 0.6;
+    /* Weather Particles */
+    --particle-clear-1: rgba(0, 255, 255, 0.5);
+    --particle-clear-2: rgba(255, 0, 255, 0.5);
+    --particle-rain: rgba(0, 255, 255, 0.7);
+    --particle-snow: rgba(255, 255, 255, 0.8);
+    --particle-cloud: rgba(0, 255, 255, 0.05);
+}
+
+/* Theme: Monochrome */
+body.theme-monochrome {
+    --bg-color: #000000;
+    --bg-grid-color: rgba(255, 255, 255, 0.02);
+    --font-primary: 'Share Tech Mono', monospace;
+    --font-secondary: 'Share Tech Mono', monospace;
+    --text-color: #fff;
+    --time-glow: none;
+    --date-color: #ccc;
+    --day-color: #fff;
+    --ms-glow: none;
+    --ring-color: #fff;
+    --ring-glow: none;
+    --glass-bg: rgba(0, 0, 0, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    --glass-inner-border: rgba(255, 255, 255, 0.1);
+    --scanline-opacity: 0.2;
+    /* Weather Particles */
+    --particle-clear-1: rgba(255, 255, 255, 0.3);
+    --particle-clear-2: rgba(200, 200, 200, 0.3);
+    --particle-rain: rgba(255, 255, 255, 0.5);
+    --particle-snow: rgba(255, 255, 255, 0.6);
+    --particle-cloud: rgba(255, 255, 255, 0.03);
+}
+
+/* Theme: Pastel */
+body.theme-pastel {
+    --bg-color: #fffaf0;
+    --bg-grid-color: rgba(255, 183, 178, 0.2);
+    --font-primary: 'Nunito', sans-serif;
+    --font-secondary: 'Nunito', sans-serif;
+    --text-color: #555;
+    --time-glow: none;
+    --date-color: #ffb7b2;
+    --day-color: #b5ead7;
+    --ms-glow: none;
+    --ring-color: #e2f0cb;
+    --ring-glow: 0 0 15px rgba(226, 240, 203, 0.5);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 183, 178, 0.5);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --glass-inner-border: rgba(181, 234, 215, 0.5);
+    --scanline-opacity: 0;
+    /* Weather Particles */
+    --particle-clear-1: rgba(255, 183, 178, 0.6);
+    --particle-clear-2: rgba(181, 234, 215, 0.6);
+    --particle-rain: rgba(199, 206, 234, 0.8);
+    --particle-snow: rgba(255, 218, 193, 0.8);
+    --particle-cloud: rgba(226, 240, 203, 0.3);
+}
+
+/* Layout & Elements */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: 
+        linear-gradient(var(--bg-grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    font-family: var(--font-secondary);
+    color: var(--text-color);
+    overflow: hidden;
+    position: relative;
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(
+        to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.15)
+    );
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: var(--scanline-opacity);
+    transition: opacity 0.8s ease;
+}
+
+#weatherCanvas {
+    position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0;
+}
+
+.weather-info {
+    position: absolute; top: 20px; left: 20px; z-index: 5;
+    display: flex; flex-direction: column; opacity: 0.8;
+}
+.location { font-size: 1.2rem; color: var(--date-color); letter-spacing: 2px; transition: color 0.5s; }
+.status { font-size: 1rem; color: var(--day-color); margin-top: 5px; transition: color 0.5s; }
+
+.container { perspective: 1000px; z-index: 5; }
+.clock-core { position: relative; display: flex; justify-content: center; align-items: center; width: 450px; height: 450px; }
+
+.second-ring {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    box-shadow: var(--ring-glow);
+    transition: box-shadow 0.5s, border-color 0.5s;
+}
+
+.second-ring::before {
+    content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--ring-color);
+    box-shadow: 0 0 10px var(--ring-color);
+    transition: background 0.5s, box-shadow 0.5s;
+}
+
+.second-ring::after {
+    content: ''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+    width: 50%; height: 100%;
+    border-top: 4px solid var(--ring-color);
+    border-right: 4px solid transparent; border-radius: 50%;
+    transition: border-color 0.5s;
+}
+
+.clock-glass {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%; width: 90%; height: 90%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: var(--glass-shadow);
+    transform-style: preserve-3d;
+    transition: background 0.5s, border-color 0.5s, box-shadow 0.5s;
+}
+
+.clock-glass::after {
+    content: ''; position: absolute; inset: 10px;
+    border: 1px dashed var(--glass-inner-border); border-radius: 50%; pointer-events: none;
+    transition: border-color 0.5s;
+}
+
+.time {
+    font-family: var(--font-primary); font-size: 4.5rem; font-weight: 900;
+    letter-spacing: 2px; margin: 5px 0;
+    color: var(--text-color);
+    text-shadow: var(--time-glow);
+    transition: color 0.5s, text-shadow 0.5s, font-family 0.5s;
+}
+
+.ms-display {
+    font-size: 1.2rem; color: var(--day-color); text-shadow: var(--ms-glow);
+    margin-bottom: 5px; transition: color 0.5s, text-shadow 0.5s;
+}
+
+.date {
+    font-size: 1.2rem; letter-spacing: 3px; color: var(--date-color);
+    text-shadow: 0 0 5px rgba(255,255,255,0.1); text-transform: uppercase;
+    transition: color 0.5s;
+}
+
+.day {
+    font-size: 1rem; letter-spacing: 5px; color: var(--day-color);
+    margin-top: 10px; text-transform: uppercase; transition: color 0.5s;
+}
+
+/* Theme Switcher Buttons */
+.theme-switcher {
+    position: absolute; bottom: 30px; right: 30px;
+    display: flex; gap: 15px; z-index: 100;
+}
+
+.theme-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.theme-btn:hover { transform: scale(1.2); }
+.theme-btn:active { transform: scale(0.9); }
+
+@media (max-width: 600px) {
+    .clock-core { width: 300px; height: 300px; }
+    .time { font-size: 3rem; }
+}
